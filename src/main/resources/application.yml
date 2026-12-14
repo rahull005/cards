@@ -1,0 +1,52 @@
+server:
+  port: 8082
+
+spring:
+
+  application:
+    name: visa-settlement
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/visa_settlement
+    username: ${DB_USERNAME:visa_app}
+    password: ${DB_PASSWORD:visa123}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+
+    open-in-view: false
+
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  servlet:
+
+    multipart:
+      enabled: true
+      max-file-size: 50MB
+      max-request-size: 55MB
+
+management:
+
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+
+  level:
+    root: INFO
+    com.example.POC: DEBUG
+    org.hibernate.orm.jdbc.bind: OFF
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
